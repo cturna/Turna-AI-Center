@@ -10,8 +10,43 @@ Turna AI Center is an independent engineering research project built to make AI 
 
 The project grew from a Windows-based AI routing and monitoring utility into a self-hosted engineering workstation running Linux-hosted local models and a unified web workspace. An important design decision is to keep **model-generated drafts separate from measured evidence**. A plausible answer, successful inference request or generated design artifact is never treated as proof of electrical safety, physical accuracy or manufacturing readiness.
 
+## Visual project showcase
+
+The following are **real development captures from the wider Turna AI Center research workstation**, not generated mockups. They document the system's evolution and exercised workflows; the open-source core in this repository is independently runnable, while the historical web UI and EDA integration remain outside this release.
+
+### Engineering Pro — live hardware and model engine
+
+![Historical Engineering Pro dashboard showing CPU, three GPUs, model workers, and VRAM allocation](docs/assets/engineering-pro-20261130.webp)
+
+*30 November 2026 · DEV10.7 · Historical three-GPU research workstation (RTX 2070 + two RTX 3050s). The captured pilot recorded four cases with two numerical passes; high GPU utilization by itself does not establish accuracy. The hardware configuration was subsequently changed to two RTX 3050s.*
+
+### Hardware telemetry and worker visibility
+
+![Historical hardware monitoring dashboard showing temperature, power, utilization time series, CPU threads, and Ollama workers](docs/assets/telemetry-20261130.webp)
+
+*30 November 2026 · DEV10.3 · Recorded telemetry interface with CPU/GPU measurements, worker placement, thermal and power trends. Missing CPU package-power data is explicitly displayed as unavailable. Component power is not wall-plug power.*
+
+### Local engineering workspace to native KiCad
+
+![Historical local AI workspace displaying the generated voltage-divider fixture and artifact check results](docs/assets/eda-workspace-20261208.webp)
+
+*8 December 2026 · DEV10.9 · The local tool returned a voltage-divider design draft, an editable KiCad project download and displayed automated artifact-check results. This is a simple research fixture, not a claim that arbitrary PCB designs are validated.*
+
+![Historical KiCad PCB editor showing the voltage-divider fixture and routed board](docs/assets/kicad-divider-20261208.webp)
+
+*8 December 2026 · Native KiCad PCB editor with the simple 4.7 kΩ / 10 kΩ divider fixture opened. The screenshot documents the editable artifact handoff, not hardware manufacture or a general EDA qualification.*
+
+### Reproducible public-core verification
+
+![Actual recorded public-core execution summarized: ten offline test groups passed, shunt calculation and policy refusal](docs/assets/public-core-verification.svg)
+
+**Fresh verification, 22 December 2026:** source hashes matched the published checkpoint, all ten offline test groups passed, the shunt calculator returned 40 mV / 0.8 W, the adaptive advisor selected an eligible model from a synthetic inventory, and the disabled-route example refused execution with exit code 2.
+
+Run the same tests yourself with `python3 test_core.py`. See the [actual command transcript](docs/evidence/public-core-20261222.txt), [source hash manifest](docs/evidence/source-manifest-20261222.txt), and [visual archive provenance and limitations](docs/evidence/README.md). The summary graphic visualizes the recorded run; no live GPU or private portal was retested in this environment.
+
 ## Table of contents
 
+- [Visual project showcase](#visual-project-showcase)
 - [Research vision and goals](#research-vision-and-goals)
 - [Release scope](#release-scope)
 - [System architecture](#system-architecture)
@@ -103,6 +138,10 @@ flowchart LR
 
 This second diagram describes historical and ongoing research, not a claim that the initial public edition contains or deploys these systems.
 
+![Original DEV10 Engineering Pro architecture diagram](docs/assets/architecture-dev10.svg)
+
+*Original historical DEV10 architecture graphic, retained for context. It describes the earlier authenticated local portal, not the public deployment topology.*
+
 ## Local model orchestration
 
 ### Task-aware advisor
@@ -151,6 +190,16 @@ The NVIDIA inventory uses `nvidia-smi` to enumerate cards dynamically, using sta
 The reservation planner uses available memory after a configurable reserve, temperature/load gates, and exclusive SQLite leases to choose a single eligible card. It does not enforce CUDA process isolation, control GPU fan speed or stop workloads. Release a lease only after confirming the workload has stopped.
 
 The dual-GPU instance generator validates two detected GPU UUIDs, creates a preview of a loopback-only Ollama systemd user unit and optionally writes the unit and worker mapping to a **new** local directory. It does not install or activate services by default. Its optional model staging function is designed for a specific existing Ollama filesystem layout; review and adapt it before use on another host.
+
+### Historical benchmark archive — 29–30 November 2026
+
+![Original sequential decode-speed measurements across the previous RTX 2070 and two RTX 3050 GPUs](docs/assets/decode-speed-20261129.svg)
+
+*29 November 2026 · Original sequential model-call benchmark; unavailable combinations are marked N/A. Decode throughput can include incorrect answers and is not end-to-end throughput. The RTX 2070 was subsequently removed from the research workstation.*
+
+![Original hybrid pilot operator evidence: two numerical passes out of four models with resource utilization and error metrics](docs/assets/hybrid-pilot-20261130.svg)
+
+*30 November 2026 · Original historical pilot chart for one synthetic RC step-response challenge. Two of four model outputs passed numerical verification; the other two did not. The resource telemetry included an idle tail. These observations motivate the independent deterministic verification approach rather than establish general model accuracy.*
 
 ### Historical measured commissioning — 20 December 2026
 
@@ -335,7 +384,7 @@ Turna-AI-Center/
 
 ## Validation and limitations
 
-**Public release checkpoint: 22 December 2026.** All ten groups in the offline test entrypoint passed on Python 3.12.16.
+**Public release checkpoint: 22 December 2026.** All ten groups in the offline test entrypoint passed on Python 3.12.16. A fresh rerun of the checkpoint's source was recorded on the same date; [read the actual transcript](docs/evidence/public-core-20261222.txt) and [Git blob manifest](docs/evidence/source-manifest-20261222.txt).
 
 | Offline test group | Result |
 |---|---|

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="532" viewBox="0 0 1000 532" role="img" aria-labelledby="title description">
+<title id="title">Turna AI Center public core offline verification</title>
+<desc id="description">Actual 22 December 2026 run: ten of ten offline test groups passed, shunt calculation returned 40 millivolts and 0.8 watts, disabled routes returned BLOCKED. No live GPU or model inference tested.</desc>
+<rect width="1000" height="532" rx="18" fill="#141520"/>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<text x="36" y="46" font-size="16" font-weight="bold" fill="#b9ef68">TURNA AI CENTER • VERIFICATION</text>
+<text x="36" y="85" font-size="29" font-weight="bold" fill="#f3f5ff">Public core: offline tests</text>
+<text x="36" y="112" font-size="14" fill="#adb3c7">22 Dec 2026 · Python 3.12.16 · source 787ed63 · recorded execution, not a UI screenshot</text>
+<rect x="36" y="132" width="928" height="72" rx="12" fill="#232b2e"/>
+<text x="55" y="181" font-size="39" font-weight="bold" fill="#b9ef68">10 / 10</text>
+<text x="247" y="159" font-size="18" font-weight="bold" fill="#eff3ea">Offline test groups passed</text>
+<text x="247" y="182" font-size="14" fill="#b8c5ba">test_core.py exit code 0 · no GPU, model or cloud requirement</text>
+<g fill="#e1e4ee" font-size="14">
+<text x="37" y="238">NVIDIA inventory parser</text><text x="37" y="270">GPU lease planner</text><text x="37" y="302">Ollama unit generation</text><text x="37" y="334">Connection doctor</text><text x="37" y="366">Model benchmark</text>
+<text x="508" y="238">Engineering calculator</text><text x="508" y="270">Offline route planner</text><text x="508" y="302">Local text runner</text><text x="508" y="334">Adaptive model advisor</text><text x="508" y="366">Numerical scheduler fixtures</text>
+</g>
+<g fill="#b9ef68" font-size="13" font-weight="bold" text-anchor="end">
+<text x="473" y="238">PASS</text><text x="473" y="270">PASS</text><text x="473" y="302">PASS</text><text x="473" y="334">PASS</text><text x="473" y="366">PASS</text>
+<text x="964" y="238">PASS</text><text x="964" y="270">PASS</text><text x="964" y="302">PASS</text><text x="964" y="334">PASS</text><text x="964" y="366">PASS</text>
+</g>
+<rect x="36" y="388" width="455" height="88" rx="10" fill="#212534"/>
+<rect x="509" y="388" width="455" height="88" rx="10" fill="#212534"/>
+<text x="53" y="413" fill="#adb3c7" font-size="13">DETERMINISTIC SHUNT · 2 mΩ / 20 A</text>
+<text x="53" y="447" fill="#edf0fc" font-size="25" font-weight="bold">40 mV · 0.8 W</text>
+<text x="526" y="413" fill="#adb3c7" font-size="13">DISABLED ROUTES · EXPECTED REFUSAL</text>
+<text x="526" y="447" fill="#b9ef68" font-size="23" font-weight="bold">BLOCKED · exit 2</text>
+<text x="36" y="508" fill="#adb3c7" font-size="13">Scope: software fixtures and CLI only. Not a live GPU, portal, model accuracy or hardware acceptance test.</text>
+</g></svg>

@@ -1,0 +1,107 @@
+TURNA AI CENTER — PUBLIC CORE REPRODUCIBILITY RECORD
+Date: 2026-12-22
+Source checkpoint: 787ed63f47b1aa336e99ed2253a7f69646bf2260
+All 16 public Python and JSON source files were checked against Git object hashes; see source manifest.
+Environment: isolated Linux, no GPU or live Ollama required.
+Python 3.12.16
+
+$ python3 test_core.py
+Self-test passed
+PASS: 11 synthetic checks
+test_count (__main__.self_test.<locals>.Tests.test_count) ... ok
+test_duplicate (__main__.self_test.<locals>.Tests.test_duplicate) ... ok
+test_invalid_uuid (__main__.self_test.<locals>.Tests.test_invalid_uuid) ... ok
+test_shared_worker (__main__.self_test.<locals>.Tests.test_shared_worker) ... ok
+test_stable_mapping (__main__.self_test.<locals>.Tests.test_stable_mapping) ... ok
+test_unit (__main__.self_test.<locals>.Tests.test_unit) ... ok
+test_write_and_no_overwrite (__main__.self_test.<locals>.Tests.test_write_and_no_overwrite) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+test_digest_difference (__main__.self_test.<locals>.Tests.test_digest_difference) ... ok
+test_duplicate (__main__.self_test.<locals>.Tests.test_duplicate) ... ok
+test_missing_gpu (__main__.self_test.<locals>.Tests.test_missing_gpu) ... ok
+test_offline (__main__.self_test.<locals>.Tests.test_offline) ... ok
+test_port (__main__.self_test.<locals>.Tests.test_port) ... ok
+test_three (__main__.self_test.<locals>.Tests.test_three) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.006s
+
+OK
+test_benchmark (__main__.self_test.<locals>.Tests.test_benchmark) ... ok
+test_cloud_tag (__main__.self_test.<locals>.Tests.test_cloud_tag) ... ok
+test_missing_metric (__main__.self_test.<locals>.Tests.test_missing_metric) ... ok
+test_missing_model (__main__.self_test.<locals>.Tests.test_missing_model) ... ok
+test_port (__main__.self_test.<locals>.Tests.test_port) ... ok
+test_rate (__main__.self_test.<locals>.Tests.test_rate) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK
+PASS: deterministic calculations and invalid-input cases
+11 synthetic checks passed; no provider calls
+PASS: success, fallback, stop, interruption, persisted retry, duplicate guard, high-risk guard, port guard, cloud-tag guard
+test_explicit_kind (test_adaptive_router.RouterTest.test_explicit_kind) ... ok
+test_invalid_policy (test_adaptive_router.RouterTest.test_invalid_policy) ... ok
+test_live_inventory_and_load (test_adaptive_router.RouterTest.test_live_inventory_and_load) ... ok
+test_no_fake_telemetry (test_adaptive_router.RouterTest.test_no_fake_telemetry) ... ok
+test_no_ineligible_model (test_adaptive_router.RouterTest.test_no_ineligible_model) ... ok
+test_receipt_has_no_prompt (test_adaptive_router.RouterTest.test_receipt_has_no_prompt) ... ok
+test_small_model_policy (test_adaptive_router.RouterTest.test_small_model_policy) ... ok
+test_specialties (test_adaptive_router.RouterTest.test_specialties) ... ok
+test_turkish_task_types (test_adaptive_router.RouterTest.test_turkish_task_types) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.002s
+
+OK
+test_rc_closed_form_half_charge (test_scheduler_numerical.SchedulerNumericalTests.test_rc_closed_form_half_charge) ... ok
+test_receipt_is_repeatable_and_json_serializable (test_scheduler_numerical.SchedulerNumericalTests.test_receipt_is_repeatable_and_json_serializable) ... ok
+test_report_flags_bad_solver_output (test_scheduler_numerical.SchedulerNumericalTests.test_report_flags_bad_solver_output) ... ok
+test_report_flags_nonfinite_solver_output (test_scheduler_numerical.SchedulerNumericalTests.test_report_flags_nonfinite_solver_output) ... ok
+test_sagitta_of_three_four_five_triangle (test_scheduler_numerical.SchedulerNumericalTests.test_sagitta_of_three_four_five_triangle) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK
+PASS: all ten offline test groups
+Exit code: 0
+
+$ python3 server/portal/engineering_calc.py shunt '{"resistance_mohm":2,"current_a":20}'
+{
+  "voltage_mv": 40.0,
+  "power_w": 0.8
+}
+
+$ python3 - (adaptive advisor with SYNTHETIC inventory)
+{
+  "gpu": 1,
+  "model": "qwen3:8b",
+  "preference": 0,
+  "gpu_load_pct": 5
+}
+
+$ python3 orchestrator/orchestrator.py --task orchestrator/task.example.json --routes orchestrator/routes.example.json --db temporary.db
+{
+  "decision_id": "2387de822c394b69a8549735f09f3dc7",
+  "status": "BLOCKED",
+  "selected": null,
+  "fallbacks": [],
+  "rejected": {
+    "local-ollama": [
+      "unavailable",
+      "cost-unverified"
+    ],
+    "openrouter-free": [
+      "unavailable",
+      "cost-unverified"
+    ]
+  },
+  "execution_performed": false
+}
+Exit code: 2 (expected policy refusal: 2)
