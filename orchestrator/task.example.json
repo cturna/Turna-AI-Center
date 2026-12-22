@@ -1,0 +1,9 @@
+{
+  "agent": "software-engineer",
+  "risk": "low",
+  "data": "public",
+  "min_quality": 3,
+  "capabilities": [
+    "text"
+  ]
+}

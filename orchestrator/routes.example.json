@@ -1,0 +1,32 @@
+[
+  {
+    "id": "local-ollama",
+    "group": "local-unverified",
+    "location": "local",
+    "available": false,
+    "zero_cost_verified": false,
+    "quality": 3,
+    "max_risk": "low",
+    "capabilities": [
+      "text"
+    ],
+    "agents": [
+      "software-engineer"
+    ]
+  },
+  {
+    "id": "openrouter-free",
+    "group": "cloud-unverified",
+    "location": "cloud",
+    "available": false,
+    "zero_cost_verified": false,
+    "quality": 3,
+    "max_risk": "low",
+    "capabilities": [
+      "text"
+    ],
+    "agents": [
+      "software-engineer"
+    ]
+  }
+]
